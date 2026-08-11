@@ -1,0 +1,3919 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Cafe-Bar Nectar — ქართული სამზარეულო, თბილი გარემო და გემრიელი კერძები წყალტუბოში.">
+
+  <meta name="theme-color" content="#11100e">
+
+  <title>Nectar • Cafe-Bar | წყალტუბო</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    /* =========================================================
+       GLOBAL
+    ========================================================= */
+
+    :root {
+      --bg: #11100e;
+      --bg-2: #181613;
+      --panel: #201d19;
+      --panel-2: #26221d;
+
+      --text: #f8f2e8;
+      --muted: #b8afa2;
+
+      --gold: #d6ad68;
+      --gold-light: #f0ce8a;
+
+      --line: rgba(240,206,138,.16);
+
+      --shadow:
+        0 25px 70px rgba(0,0,0,.34);
+
+      --radius: 22px;
+
+      --max-width: 1180px;
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+      background:
+        radial-gradient(
+          circle at 85% 5%,
+          rgba(214,173,104,.09),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 0% 50%,
+          rgba(214,173,104,.05),
+          transparent 25%
+        ),
+        var(--bg);
+
+      color: var(--text);
+
+      font-family:
+        "DM Sans",
+        "Noto Sans Georgian",
+        sans-serif;
+
+      line-height: 1.6;
+    }
+
+
+    body.lang-ka,
+    body.lang-ru {
+      font-family:
+        "Noto Sans Georgian",
+        "DM Sans",
+        sans-serif;
+    }
+
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+
+    button,
+    input {
+      font: inherit;
+    }
+
+
+    .container {
+      width:
+        min(
+          var(--max-width),
+          calc(100% - 40px)
+        );
+
+      margin: auto;
+    }
+
+
+    .serif {
+      font-family:
+        "Playfair Display",
+        "Noto Sans Georgian",
+        serif;
+    }
+
+
+    .gold {
+      color: var(--gold-light);
+    }
+
+
+    .section {
+      padding: 110px 0;
+    }
+
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      color: var(--gold-light);
+
+      font-size: 12px;
+      font-weight: 800;
+
+      letter-spacing: .16em;
+
+      text-transform: uppercase;
+    }
+
+
+    .eyebrow::before {
+      content: "";
+
+      width: 34px;
+      height: 1px;
+
+      background: var(--gold);
+    }
+
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+
+    .btn {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 10px;
+
+      min-height: 48px;
+
+      padding: 0 20px;
+
+      border-radius: 999px;
+
+      border:
+        1px solid var(--line);
+
+      transition: .25s ease;
+
+      cursor: pointer;
+
+      font-weight: 700;
+    }
+
+
+    .btn:hover {
+      transform: translateY(-2px);
+
+      border-color:
+        rgba(240,206,138,.45);
+    }
+
+
+    .btn-primary {
+      background: var(--gold-light);
+
+      color: #211a10;
+
+      border-color:
+        var(--gold-light);
+    }
+
+
+    .btn-primary:hover {
+      background: #f6d999;
+    }
+
+
+    .btn-ghost {
+      background:
+        rgba(255,255,255,.035);
+    }
+
+
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    header {
+      position: fixed;
+
+      z-index: 100;
+
+      top: 0;
+      left: 0;
+      right: 0;
+
+      border-bottom:
+        1px solid transparent;
+
+      transition: .3s ease;
+    }
+
+
+    header.scrolled {
+      background:
+        rgba(17,16,14,.88);
+
+      backdrop-filter:
+        blur(18px);
+
+      border-bottom-color:
+        var(--line);
+    }
+
+
+    .nav {
+      height: 78px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 25px;
+    }
+
+
+    .brand {
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      font-weight: 800;
+    }
+
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+
+      border:
+        1px solid rgba(240,206,138,.5);
+
+      border-radius: 50%;
+
+      display: grid;
+
+      place-items: center;
+
+      color: var(--gold-light);
+    }
+
+
+    .brand-mark::after {
+      content: "✦";
+
+      font-size: 17px;
+    }
+
+
+    .brand-text {
+      line-height: 1;
+    }
+
+
+    .brand-text strong {
+      display: block;
+
+      font-size: 16px;
+
+      letter-spacing: .13em;
+    }
+
+
+    .brand-text span {
+      display: block;
+
+      color: var(--gold);
+
+      font-size: 9px;
+
+      letter-spacing: .22em;
+
+      margin-top: 4px;
+    }
+
+
+    .nav-links {
+      display: flex;
+
+      gap: 26px;
+
+      align-items: center;
+
+      color: #d8d0c5;
+
+      font-size: 14px;
+    }
+
+
+    .nav-links a {
+      transition: .2s;
+    }
+
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+
+    .nav-cta {
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+    }
+
+
+    .lang {
+      display: flex;
+
+      padding: 4px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 999px;
+
+      background:
+        rgba(255,255,255,.03);
+    }
+
+
+    .lang button {
+      border: 0;
+
+      background: transparent;
+
+      color: var(--muted);
+
+      padding: 6px 9px;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      font-size: 11px;
+
+      font-weight: 800;
+    }
+
+
+    .lang button.active {
+      background: var(--gold-light);
+
+      color: #211a10;
+    }
+
+
+    .menu-toggle {
+      display: none;
+
+      border:
+        1px solid var(--line);
+
+      background: transparent;
+
+      color: var(--text);
+
+      width: 44px;
+      height: 44px;
+
+      border-radius: 50%;
+
+      cursor: pointer;
+    }
+
+
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+      min-height: 100svh;
+
+      display: grid;
+
+      place-items: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 120px 0 70px;
+    }
+
+
+    .hero-bg {
+      position: absolute;
+
+      inset: 0;
+    }
+
+
+    .hero-bg img {
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      opacity: 0;
+
+      transition:
+        opacity 1.2s ease;
+
+      filter:
+        saturate(.82);
+    }
+
+
+    .hero-bg img.active {
+      opacity: .48;
+    }
+
+
+    .hero-overlay {
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(
+          90deg,
+          rgba(10,9,8,.93) 0%,
+          rgba(10,9,8,.66) 47%,
+          rgba(10,9,8,.36) 100%
+        ),
+        linear-gradient(
+          0deg,
+          rgba(17,16,14,1) 0%,
+          transparent 28%,
+          rgba(17,16,14,.25) 100%
+        );
+    }
+
+
+    .hero-content {
+      position: relative;
+
+      z-index: 2;
+
+      width: 100%;
+    }
+
+
+    .hero-grid {
+      display: grid;
+
+      grid-template-columns:
+        1.05fr .95fr;
+
+      gap: 60px;
+
+      align-items: center;
+    }
+
+
+    .hero h1 {
+      font-size:
+        clamp(58px, 8vw, 104px);
+
+      line-height: .88;
+
+      letter-spacing: -.055em;
+
+      margin: 20px 0 24px;
+
+      max-width: 780px;
+    }
+
+
+    .hero h1 span {
+      display: block;
+
+      color: var(--gold-light);
+
+      font-style: italic;
+    }
+
+
+    .hero-copy {
+      font-size: 18px;
+
+      color: #d3cbc0;
+
+      max-width: 590px;
+
+      margin-bottom: 30px;
+    }
+
+
+    .hero-actions {
+      display: flex;
+
+      gap: 12px;
+
+      flex-wrap: wrap;
+    }
+
+
+    .hero-info {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      margin-top: 52px;
+
+      border-top:
+        1px solid var(--line);
+
+      max-width: 650px;
+    }
+
+
+    .info-cell {
+      padding:
+        18px 20px 0 0;
+
+      border-right:
+        1px solid var(--line);
+    }
+
+
+    .info-cell:not(:first-child) {
+      padding-left: 20px;
+    }
+
+
+    .info-cell:last-child {
+      border-right: 0;
+    }
+
+
+    .info-cell small {
+      display: block;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: .12em;
+    }
+
+
+    .info-cell strong {
+      display: block;
+
+      margin-top: 4px;
+
+      font-size: 14px;
+    }
+
+
+    .hero-card {
+      justify-self: end;
+
+      width:
+        min(410px,100%);
+
+      background:
+        rgba(25,22,19,.58);
+
+      border:
+        1px solid rgba(255,255,255,.14);
+
+      backdrop-filter:
+        blur(15px);
+
+      border-radius: 28px;
+
+      padding: 14px;
+
+      box-shadow: var(--shadow);
+
+      transform: rotate(2deg);
+    }
+
+
+    .hero-card img {
+      height: 430px;
+
+      width: 100%;
+
+      object-fit: cover;
+
+      border-radius: 20px;
+    }
+
+
+    .hero-card-caption {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      padding: 15px 5px 3px;
+    }
+
+
+    .hero-card-caption span {
+      color: var(--muted);
+
+      font-size: 12px;
+    }
+
+
+    .hero-dots {
+      position: absolute;
+
+      bottom: 38px;
+
+      right: 0;
+
+      display: flex;
+
+      gap: 7px;
+    }
+
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+
+      border: 0;
+
+      border-radius: 50%;
+
+      background: #776e62;
+
+      cursor: pointer;
+    }
+
+
+    .hero-dot.active {
+      background: var(--gold-light);
+
+      width: 24px;
+
+      border-radius: 8px;
+    }
+
+
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+
+    .story {
+      background:
+        linear-gradient(
+          180deg,
+          transparent,
+          rgba(214,173,104,.035),
+          transparent
+        );
+    }
+
+
+    .story-grid {
+      display: grid;
+
+      grid-template-columns:
+        .9fr 1.1fr;
+
+      gap: 80px;
+
+      align-items: center;
+    }
+
+
+    .photo-stack {
+      position: relative;
+
+      min-height: 580px;
+    }
+
+
+    .photo-main {
+      position: absolute;
+
+      left: 0;
+      top: 30px;
+
+      width: 72%;
+      height: 510px;
+
+      object-fit: cover;
+
+      border-radius: 28px;
+    }
+
+
+    .photo-small {
+      position: absolute;
+
+      right: 0;
+      bottom: 0;
+
+      width: 48%;
+      height: 260px;
+
+      object-fit: cover;
+
+      border-radius: 22px;
+
+      border:
+        9px solid var(--bg);
+    }
+
+
+    .seal {
+      position: absolute;
+
+      left: 57%;
+      top: 0;
+
+      width: 100px;
+      height: 100px;
+
+      border:
+        1px solid var(--gold);
+
+      border-radius: 50%;
+
+      background: var(--bg);
+
+      display: grid;
+
+      place-items: center;
+
+      text-align: center;
+
+      font-size: 9px;
+
+      letter-spacing: .1em;
+
+      color: var(--gold-light);
+
+      transform: rotate(-12deg);
+    }
+
+
+    .story-copy h2 {
+      font-size:
+        clamp(38px,5vw,66px);
+
+      line-height: 1.02;
+
+      letter-spacing: -.04em;
+
+      margin: 15px 0 22px;
+    }
+
+
+    .story-copy p {
+      color: var(--muted);
+
+      font-size: 17px;
+
+      max-width: 590px;
+    }
+
+
+    .values {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap: 18px;
+
+      margin-top: 35px;
+    }
+
+
+    .value {
+      padding: 20px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 18px;
+
+      background:
+        rgba(255,255,255,.025);
+    }
+
+
+    .value b {
+      display: block;
+
+      color: var(--gold-light);
+
+      margin-bottom: 5px;
+    }
+
+
+    .value span {
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+
+
+    /* =========================================================
+       MENU
+    ========================================================= */
+
+    .menu-wrap {
+      border-top:
+        1px solid var(--line);
+    }
+
+
+    .section-head {
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 30px;
+
+      align-items: end;
+
+      margin-bottom: 42px;
+    }
+
+
+    .section-head h2 {
+      font-size:
+        clamp(36px,5vw,62px);
+
+      line-height: 1.02;
+
+      margin: 13px 0 0;
+
+      letter-spacing: -.035em;
+    }
+
+
+    .section-head p {
+      max-width: 430px;
+
+      color: var(--muted);
+
+      margin: 0;
+    }
+
+
+    .menu-top {
+      display: flex;
+
+      gap: 15px;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      flex-wrap: wrap;
+    }
+
+
+    .menu-tabs {
+      display: flex;
+
+      gap: 8px;
+
+      flex-wrap: wrap;
+
+      margin-bottom: 28px;
+    }
+
+
+    .tab {
+      border:
+        1px solid var(--line);
+
+      background:
+        rgba(255,255,255,.025);
+
+      color: #cfc5b8;
+
+      padding: 10px 15px;
+
+      border-radius: 999px;
+
+      cursor: pointer;
+
+      transition: .2s;
+    }
+
+
+    .tab.active,
+    .tab:hover {
+      background: var(--gold-light);
+
+      color: #211a10;
+
+      border-color:
+        var(--gold-light);
+    }
+
+
+    .menu-search {
+      margin-left: auto;
+
+      min-width: 230px;
+    }
+
+
+    .menu-search input {
+      width: 100%;
+
+      height: 42px;
+
+      border-radius: 999px;
+
+      border:
+        1px solid var(--line);
+
+      background:
+        rgba(255,255,255,.03);
+
+      color: var(--text);
+
+      padding: 0 16px;
+
+      outline: none;
+    }
+
+
+    .menu-search input:focus {
+      border-color: var(--gold);
+    }
+
+
+    .menu-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap: 0 50px;
+    }
+
+
+    .menu-item {
+      display: flex;
+
+      gap: 18px;
+
+      padding: 19px 0;
+
+      border-bottom:
+        1px solid rgba(255,255,255,.08);
+
+      min-height: 80px;
+    }
+
+
+    .menu-name {
+      font-weight: 700;
+
+      font-size: 15px;
+
+      flex: 1;
+    }
+
+
+    .menu-note {
+      display: block;
+
+      color: #847d73;
+
+      font-size: 11px;
+
+      margin-top: 3px;
+    }
+
+
+    .price {
+      color: var(--gold-light);
+
+      font-weight: 800;
+
+      white-space: nowrap;
+    }
+
+
+    .menu-empty {
+      display: none;
+
+      color: var(--muted);
+
+      padding: 40px 0;
+    }
+
+
+
+    /* =========================================================
+       GALLERY
+    ========================================================= */
+
+    .gallery-grid {
+      display: grid;
+
+      grid-template-columns:
+        1.15fr .85fr;
+
+      grid-template-rows:
+        260px 260px;
+
+      gap: 15px;
+    }
+
+
+    .gallery-grid figure {
+      margin: 0;
+
+      overflow: hidden;
+
+      border-radius: 22px;
+
+      position: relative;
+    }
+
+
+    .gallery-grid figure:first-child {
+      grid-row: 1 / 3;
+    }
+
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: .6s;
+    }
+
+
+    .gallery-grid figure:hover img {
+      transform: scale(1.04);
+    }
+
+
+    .gallery-grid figcaption {
+      position: absolute;
+
+      left: 16px;
+      bottom: 14px;
+
+      background:
+        rgba(10,9,8,.66);
+
+      backdrop-filter:
+        blur(8px);
+
+      padding: 7px 11px;
+
+      border-radius: 999px;
+
+      font-size: 11px;
+
+      color: #eee;
+    }
+
+
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .visit {
+      padding-bottom: 125px;
+    }
+
+
+    .visit-card {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 30px;
+
+      overflow: hidden;
+
+      background: var(--panel);
+    }
+
+
+    .visit-copy {
+      padding: 52px;
+    }
+
+
+    .visit-copy h2 {
+      font-size:
+        clamp(38px,5vw,60px);
+
+      line-height: 1.02;
+
+      margin: 14px 0 22px;
+    }
+
+
+    .details {
+      display: grid;
+
+      gap: 16px;
+
+      margin: 28px 0;
+    }
+
+
+    .detail {
+      display: flex;
+
+      gap: 13px;
+
+      align-items: flex-start;
+    }
+
+
+    .detail-icon {
+      width: 40px;
+      height: 40px;
+
+      border:
+        1px solid var(--line);
+
+      border-radius: 12px;
+
+      display: grid;
+
+      place-items: center;
+
+      color: var(--gold-light);
+
+      flex: none;
+    }
+
+
+    .detail small {
+      display: block;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      text-transform: uppercase;
+
+      letter-spacing: .08em;
+    }
+
+
+    .detail strong {
+      display: block;
+
+      margin-top: 2px;
+    }
+
+
+    .map-box {
+      min-height: 440px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(214,173,104,.1),
+          transparent 50%
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255,255,255,.03) 0 1px,
+          transparent 1px 18px
+        ),
+        #24211d;
+
+      display: grid;
+
+      place-items: center;
+    }
+
+
+    .map-pin {
+      width: 86px;
+      height: 86px;
+
+      border-radius: 50%;
+
+      background: var(--gold-light);
+
+      color: #211a10;
+
+      display: grid;
+
+      place-items: center;
+
+      box-shadow:
+        0 0 0 15px rgba(240,206,138,.09),
+        0 0 0 30px rgba(240,206,138,.045);
+    }
+
+
+    .map-label {
+      position: absolute;
+
+      bottom: 28px;
+
+      left: 28px;
+      right: 28px;
+
+      background:
+        rgba(17,16,14,.8);
+
+      border:
+        1px solid var(--line);
+
+      backdrop-filter:
+        blur(12px);
+
+      padding: 15px 18px;
+
+      border-radius: 16px;
+    }
+
+
+    .map-label b {
+      display: block;
+    }
+
+
+    .map-label span {
+      color: var(--muted);
+
+      font-size: 12px;
+    }
+
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+      border-top:
+        1px solid var(--line);
+
+      padding:
+        45px 0 25px;
+
+      background: #0d0c0b;
+    }
+
+
+    .footer-grid {
+      display: grid;
+
+      grid-template-columns:
+        1.3fr .8fr .8fr;
+
+      gap: 40px;
+    }
+
+
+    .footer-brand {
+      font-size: 25px;
+
+      font-weight: 800;
+    }
+
+
+    .footer-brand span {
+      color: var(--gold-light);
+    }
+
+
+    footer p,
+    footer a {
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+
+    .footer-title {
+      color: var(--text);
+
+      font-weight: 700;
+
+      margin-bottom: 12px;
+    }
+
+
+    .copyright {
+      margin-top: 38px;
+
+      padding-top: 18px;
+
+      border-top:
+        1px solid rgba(255,255,255,.07);
+
+      color: #6f6961;
+
+      font-size: 11px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 20px;
+    }
+
+
+
+    /* =========================================================
+       ANIMATIONS
+    ========================================================= */
+
+    .reveal {
+      opacity: 0;
+
+      transform:
+        translateY(24px);
+
+      transition:
+        opacity .7s ease,
+        transform .7s ease;
+    }
+
+
+    .reveal.show {
+      opacity: 1;
+
+      transform: none;
+    }
+
+
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
+
+    @media(max-width:900px) {
+
+      .nav-links {
+        display: none;
+      }
+
+
+      .menu-toggle {
+        display: block;
+      }
+
+
+      .nav.open .nav-links {
+        display: flex;
+
+        position: absolute;
+
+        top: 78px;
+
+        left: 20px;
+        right: 20px;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 20px;
+
+        border:
+          1px solid var(--line);
+
+        border-radius: 20px;
+
+        background:
+          rgba(20,18,16,.97);
+
+        backdrop-filter:
+          blur(15px);
+      }
+
+
+      .nav.open .nav-links a {
+        padding: 8px 4px;
+      }
+
+
+      .hero-grid,
+      .story-grid,
+      .visit-card {
+        grid-template-columns: 1fr;
+      }
+
+
+      .hero-card {
+        display: none;
+      }
+
+
+      .hero h1 {
+        font-size:
+          clamp(56px,15vw,90px);
+      }
+
+
+      .story-grid {
+        gap: 45px;
+      }
+
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-rows:
+          260px 220px;
+      }
+
+
+      .gallery-grid figure:first-child {
+        grid-row: 1 / 2;
+
+        grid-column: 1 / 3;
+      }
+
+
+      .gallery-grid figure:nth-child(2) {
+        grid-column: 1;
+      }
+
+
+      .gallery-grid figure:nth-child(3) {
+        grid-column: 2;
+      }
+
+
+      .visit-copy {
+        padding: 38px;
+      }
+    }
+
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media(max-width:620px) {
+
+      .container {
+        width:
+          min(
+            var(--max-width),
+            calc(100% - 28px)
+          );
+      }
+
+
+      .section {
+        padding: 78px 0;
+      }
+
+
+      .nav {
+        height: 70px;
+      }
+
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+
+      .brand-text strong {
+        font-size: 14px;
+      }
+
+
+      .nav-cta .btn {
+        display: none;
+      }
+
+
+      .hero {
+        padding-top: 100px;
+
+        min-height: 820px;
+      }
+
+
+      .hero-overlay {
+        background:
+          linear-gradient(
+            90deg,
+            rgba(10,9,8,.88),
+            rgba(10,9,8,.56)
+          );
+      }
+
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+
+      .hero-info {
+        grid-template-columns: 1fr;
+
+        margin-top: 38px;
+      }
+
+
+      .info-cell {
+        border-right: 0;
+
+        border-bottom:
+          1px solid var(--line);
+
+        padding:
+          12px 0 !important;
+      }
+
+
+      .info-cell:last-child {
+        border-bottom: 0;
+      }
+
+
+      .section-head {
+        display: block;
+      }
+
+
+      .section-head p {
+        margin-top: 20px;
+      }
+
+
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+
+      .photo-stack {
+        min-height: 430px;
+      }
+
+
+      .photo-main {
+        height: 380px;
+
+        width: 76%;
+      }
+
+
+      .photo-small {
+        height: 200px;
+
+        width: 53%;
+      }
+
+
+      .seal {
+        width: 78px;
+        height: 78px;
+
+        font-size: 7px;
+      }
+
+
+      .menu-search {
+        width: 100%;
+
+        min-width: 0;
+      }
+
+
+      .menu-item {
+        gap: 10px;
+      }
+
+
+      .gallery-grid {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows:
+          250px 190px 190px;
+      }
+
+
+      .gallery-grid figure:first-child,
+      .gallery-grid figure:nth-child(2),
+      .gallery-grid figure:nth-child(3) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+
+      .map-box {
+        min-height: 330px;
+      }
+
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+
+      .copyright {
+        display: block;
+      }
+
+
+      .copyright span {
+        display: block;
+
+        margin-top: 6px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body class="lang-ka">
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header id="header">
+
+  <div class="container nav" id="nav">
+
+    <a class="brand" href="#home">
+
+      <span class="brand-mark"></span>
+
+      <span class="brand-text">
+        <strong>NECTAR</strong>
+        <span>CAFE • BAR</span>
+      </span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+      <a href="#home"
+         data-i18n="nav.home">
+        მთავარი
+      </a>
+
+      <a href="#story"
+         data-i18n="nav.about">
+        ჩვენ შესახებ
+      </a>
+
+      <a href="#menu"
+         data-i18n="nav.menu">
+        მენიუ
+      </a>
+
+      <a href="#gallery"
+         data-i18n="nav.gallery">
+        გალერეა
+      </a>
+
+      <a href="#contact"
+         data-i18n="nav.contact">
+        კონტაქტი
+      </a>
+
+    </nav>
+
+
+    <div class="nav-cta">
+
+      <div class="lang">
+
+        <button
+          class="active"
+          data-lang="ka">
+          GE
+        </button>
+
+        <button
+          data-lang="en">
+          EN
+        </button>
+
+        <button
+          data-lang="ru">
+          RU
+        </button>
+
+      </div>
+
+
+      <a
+        class="btn btn-primary"
+        href="tel:+995599686122"
+        data-i18n="nav.call">
+
+        დარეკვა
+
+      </a>
+
+
+      <button
+        class="menu-toggle"
+        id="menuToggle">
+
+        ☰
+
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+  <div class="hero-bg">
+
+    <img
+      src="assets/photo-2.png"
+      class="active"
+      alt="">
+
+    <img
+      src="assets/photo-4.png"
+      alt="">
+
+    <img
+      src="assets/photo-3.png"
+      alt="">
+
+  </div>
+
+
+  <div class="hero-overlay"></div>
+
+
+  <div class="container hero-content">
+
+    <div class="hero-grid">
+
+
+      <div>
+
+        <div
+          class="eyebrow"
+          data-i18n="hero.eyebrow">
+
+          წყალტუბოს გემო
+
+        </div>
+
+
+        <h1 class="serif">
+
+          Cafe-Bar
+
+          <span>
+            Nectar
+          </span>
+
+        </h1>
+
+
+        <p
+          class="hero-copy"
+          data-i18n="hero.copy">
+
+          ქართული სამზარეულოს კლასიკა,
+          ახალი გემოები და მშვიდი გარემო —
+          ერთი მაგიდა, სადაც ყოველთვის
+          გინდა დაბრუნება.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+          <a
+            class="btn btn-primary"
+            href="#menu"
+            data-i18n="hero.menu">
+
+            მენიუს ნახვა
+
+          </a>
+
+
+          <a
+            class="btn btn-ghost"
+            href="https://www.google.com/maps/search/?api=1&query=8JG2%2BR7X%2C%20Tskaltubo"
+            target="_blank"
+            rel="noopener"
+            data-i18n="hero.map">
+
+            როგორ მოვიდე →
+
+          </a>
+
+        </div>
+
+
+        <div class="hero-info">
+
+          <div class="info-cell">
+
+            <small
+              data-i18n="info.hoursLabel">
+
+              ყოველდღე
+
+            </small>
+
+            <strong>
+              10:00 — 23:00
+            </strong>
+
+          </div>
+
+
+          <div class="info-cell">
+
+            <small
+              data-i18n="info.locationLabel">
+
+              ადგილმდებარეობა
+
+            </small>
+
+            <strong>
+              Tskaltubo, Georgia
+            </strong>
+
+          </div>
+
+
+          <div class="info-cell">
+
+            <small
+              data-i18n="info.phoneLabel">
+
+              დაჯავშნა
+
+            </small>
+
+            <strong>
+              599 686 122
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-card">
+
+        <img
+          src="assets/photo-4.png"
+          alt="Nectar-ის კერძი">
+
+
+        <div class="hero-card-caption">
+
+          <strong
+            data-i18n="hero.cardTitle">
+
+            სუფრა მზადაა
+
+          </strong>
+
+
+          <span
+            data-i18n="hero.cardSub">
+
+            გემო • ტრადიცია • სტუმართმოყვარეობა
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div
+    class="container hero-dots"
+    id="heroDots">
+
+    <button
+      class="hero-dot active"
+      data-slide="0">
+    </button>
+
+    <button
+      class="hero-dot"
+      data-slide="1">
+    </button>
+
+    <button
+      class="hero-dot"
+      data-slide="2">
+    </button>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section
+  class="section story"
+  id="story">
+
+  <div class="container story-grid">
+
+
+    <div class="photo-stack reveal">
+
+      <img
+        class="photo-main"
+        src="assets/photo-3.png"
+        alt="Nectar-ის ტერასა">
+
+
+      <img
+        class="photo-small"
+        src="assets/photo-1.png"
+        alt="Nectar-ის ფასადი">
+
+
+      <div class="seal">
+
+        MADE WITH
+        <br>
+        LOVE
+        <br>
+        IN GEORGIA
+
+      </div>
+
+    </div>
+
+
+    <div class="story-copy reveal">
+
+      <div
+        class="eyebrow"
+        data-i18n="story.eyebrow">
+
+        ჩვენი ადგილი
+
+      </div>
+
+
+      <h2
+        class="serif"
+        data-i18n="story.title">
+
+        აქ ქართული სუფრა
+        <span class="gold">
+          სხვანაირად
+        </span>
+        იგრძნობა.
+
+      </h2>
+
+
+      <p data-i18n="story.copy">
+
+        Nectar არის ადგილი მათთვის,
+        ვისაც უყვარს ნამდვილი ქართული
+        გემო, კარგი საუბარი და ისეთი გარემო,
+        სადაც დრო ცოტა ნელა გადის.
+
+      </p>
+
+
+      <div class="values">
+
+
+        <div class="value">
+
+          <b data-i18n="story.v1t">
+            ქართული გემო
+          </b>
+
+          <span data-i18n="story.v1">
+            ტრადიციული კერძები და
+            ნაცნობი არომატები.
+          </span>
+
+        </div>
+
+
+        <div class="value">
+
+          <b data-i18n="story.v2t">
+            თბილი გარემო
+          </b>
+
+          <span data-i18n="story.v2">
+            სუფრისთვის, ოჯახისთვის
+            და მეგობრებისთვის.
+          </span>
+
+        </div>
+
+
+        <div class="value">
+
+          <b data-i18n="story.v3t">
+            ყოველდღე ღია
+          </b>
+
+          <span data-i18n="story.v3">
+            10:00-დან 23:00-მდე.
+          </span>
+
+        </div>
+
+
+        <div class="value">
+
+          <b data-i18n="story.v4t">
+            წყალტუბოში
+          </b>
+
+          <span data-i18n="story.v4">
+            მარტივად მოსაძებნი ლოკაცია
+            Google Maps-ზე.
+          </span>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MENU
+========================================================= -->
+
+<section
+  class="section menu-wrap"
+  id="menu">
+
+  <div class="container">
+
+
+    <div class="section-head reveal">
+
+      <div>
+
+        <div
+          class="eyebrow"
+          data-i18n="menu.eyebrow">
+
+          ჩვენი მენიუ
+
+        </div>
+
+
+        <h2
+          class="serif"
+          data-i18n="menu.title">
+
+          აირჩიე შენი
+          <span class="gold">
+            გემო.
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <p data-i18n="menu.copy">
+
+        კლასიკური ქართული კერძები,
+        ცივი კერძები, ცომეული და სასმელები —
+        ფასები მოცემულია ლარში.
+
+      </p>
+
+    </div>
+
+
+
+    <div class="menu-top">
+
+
+      <div
+        class="menu-tabs"
+        id="menuTabs">
+
+
+        <button
+          class="tab active"
+          data-cat="hot"
+          data-i18n="cats.hot">
+
+          ცხელი კერძები
+
+        </button>
+
+
+        <button
+          class="tab"
+          data-cat="cold"
+          data-i18n="cats.cold">
+
+          ცივი კერძები
+
+        </button>
+
+
+        <button
+          class="tab"
+          data-cat="bakery"
+          data-i18n="cats.bakery">
+
+          ცომეული
+
+        </button>
+
+
+        <button
+          class="tab"
+          data-cat="soft"
+          data-i18n="cats.soft">
+
+          უალკოჰოლო
+
+        </button>
+
+
+        <button
+          class="tab"
+          data-cat="alcohol"
+          data-i18n="cats.alcohol">
+
+          ალკოჰოლური
+
+        </button>
+
+      </div>
+
+
+      <div class="menu-search">
+
+        <input
+          id="menuSearch"
+          type="search"
+          placeholder="კერძის ძიება...">
+
+      </div>
+
+    </div>
+
+
+    <div
+      id="menuGrid"
+      class="menu-grid">
+    </div>
+
+
+    <div
+      id="menuEmpty"
+      class="menu-empty"
+      data-i18n="menu.empty">
+
+      ამ ძიებით კერძი ვერ მოიძებნა.
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     GALLERY
+========================================================= -->
+
+<section
+  class="section"
+  id="gallery">
+
+  <div class="container">
+
+
+    <div class="section-head reveal">
+
+      <div>
+
+        <div
+          class="eyebrow"
+          data-i18n="gallery.eyebrow">
+
+          ატმოსფერო
+
+        </div>
+
+
+        <h2
+          class="serif"
+          data-i18n="gallery.title">
+
+          გემო, რომელიც
+          <span class="gold">
+            ჩანს.
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <p data-i18n="gallery.copy">
+
+        ნახე ადგილი, კერძები და ის
+        პატარა დეტალები, რომლებიც
+        Nectar-ს საკუთარ ხასიათს აძლევს.
+
+      </p>
+
+    </div>
+
+
+
+    <div class="gallery-grid reveal">
+
+
+      <figure>
+
+        <img
+          src="assets/photo-3.png"
+          alt="Nectar-ის გარე სივრცე">
+
+        <figcaption
+          data-i18n="gallery.g1">
+
+          ტერასა • წყალტუბო
+
+        </figcaption>
+
+      </figure>
+
+
+      <figure>
+
+        <img
+          src="assets/photo-4.png"
+          alt="ქართული კერძი">
+
+        <figcaption
+          data-i18n="gallery.g2">
+
+          ქართული სამზარეულო
+
+        </figcaption>
+
+      </figure>
+
+
+      <figure>
+
+        <img
+          src="assets/photo-2.png"
+          alt="სალათი">
+
+        <figcaption
+          data-i18n="gallery.g3">
+
+          ახალი ინგრედიენტები
+
+        </figcaption>
+
+      </figure>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section
+  class="section visit"
+  id="contact">
+
+  <div class="container">
+
+
+    <div class="visit-card reveal">
+
+
+      <div class="visit-copy">
+
+        <div
+          class="eyebrow"
+          data-i18n="visit.eyebrow">
+
+          გვეწვიე
+
+        </div>
+
+
+        <h2
+          class="serif"
+          data-i18n="visit.title">
+
+          შენი მაგიდა
+          <span class="gold">
+            გელოდება.
+          </span>
+
+        </h2>
+
+
+        <p
+          style="color:var(--muted)"
+          data-i18n="visit.copy">
+
+          დაგვირეკე წინასწარ ან უბრალოდ
+          გვეწვიე. კარი ყოველდღე 10:00-ზე იღება.
+
+        </p>
+
+
+        <div class="details">
+
+
+          <div class="detail">
+
+            <div class="detail-icon">
+              ⌖
+            </div>
+
+            <div>
+
+              <small
+                data-i18n="detail.address">
+
+                მისამართი
+
+              </small>
+
+              <strong>
+                8JG2+R7X, Tskaltubo
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div class="detail">
+
+            <div class="detail-icon">
+              ◷
+            </div>
+
+            <div>
+
+              <small
+                data-i18n="detail.hours">
+
+                სამუშაო საათები
+
+              </small>
+
+              <strong>
+                ყოველდღე • 10:00 — 23:00
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <div class="detail">
+
+            <div class="detail-icon">
+              ☎
+            </div>
+
+            <div>
+
+              <small
+                data-i18n="detail.phone">
+
+                ტელეფონი
+
+              </small>
+
+              <strong>
+
+                <a href="tel:+995599686122">
+                  599 686 122
+                </a>
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div
+          style="
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+          ">
+
+
+          <a
+            class="btn btn-primary"
+            href="tel:+995599686122"
+            data-i18n="visit.call">
+
+            დარეკე ახლა
+
+          </a>
+
+
+          <a
+            class="btn btn-ghost"
+            href="https://www.google.com/maps/search/?api=1&query=8JG2%2BR7X%2C%20Tskaltubo"
+            target="_blank"
+            rel="noopener"
+            data-i18n="visit.map">
+
+            Google Maps →
+
+          </a>
+
+        </div>
+
+      </div>
+
+
+
+      <a
+        class="map-box"
+        href="https://www.google.com/maps/search/?api=1&query=8JG2%2BR7X%2C%20Tskaltubo"
+        target="_blank"
+        rel="noopener">
+
+
+        <div class="map-pin">
+          ⌖
+        </div>
+
+
+        <div class="map-label">
+
+          <b>
+            8JG2+R7X, Tskaltubo
+          </b>
+
+          <span
+            data-i18n="map.click">
+
+            დააჭირე რუკის გასახსნელად
+            Google Maps-ში →
+
+          </span>
+
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+  <div class="container">
+
+
+    <div class="footer-grid">
+
+
+      <div>
+
+        <div class="footer-brand">
+
+          NECTAR
+          <span>•</span>
+          CAFE-BAR
+
+        </div>
+
+        <p data-i18n="footer.desc">
+
+          ქართული გემო და თბილი გარემო
+          წყალტუბოში.
+
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <div
+          class="footer-title"
+          data-i18n="footer.contact">
+
+          კონტაქტი
+
+        </div>
+
+        <p>
+          <a href="tel:+995599686122">
+            599 686 122
+          </a>
+        </p>
+
+        <p>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=8JG2%2BR7X%2C%20Tskaltubo"
+            target="_blank">
+
+            8JG2+R7X, Tskaltubo
+
+          </a>
+
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <div
+          class="footer-title"
+          data-i18n="footer.hours">
+
+          სამუშაო საათები
+
+        </div>
+
+        <p data-i18n="footer.hoursValue">
+
+          ყოველდღე • 10:00 — 23:00
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+      <span>
+
+        ©
+        <span id="year"></span>
+
+        Nectar Cafe-Bar.
+
+        <span data-i18n="footer.rights">
+
+          ყველა უფლება დაცულია.
+
+        </span>
+
+      </span>
+
+
+      <span data-i18n="footer.made">
+
+        Made for memorable Georgian evenings.
+
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+
+<script>
+
+/* =========================================================
+   TRANSLATIONS
+========================================================= */
+
+const translations = {
+
+  ka: {
+
+    "nav.home":"მთავარი",
+    "nav.about":"ჩვენ შესახებ",
+    "nav.menu":"მენიუ",
+    "nav.gallery":"გალერეა",
+    "nav.contact":"კონტაქტი",
+    "nav.call":"დარეკვა",
+
+    "hero.eyebrow":"წყალტუბოს გემო",
+
+    "hero.copy":
+      "ქართული სამზარეულოს კლასიკა, ახალი გემოები და მშვიდი გარემო — ერთი მაგიდა, სადაც ყოველთვის გინდა დაბრუნება.",
+
+    "hero.menu":"მენიუს ნახვა",
+    "hero.map":"როგორ მოვიდე →",
+
+    "hero.cardTitle":"სუფრა მზადაა",
+    "hero.cardSub":
+      "გემო • ტრადიცია • სტუმართმოყვარეობა",
+
+    "info.hoursLabel":"ყოველდღე",
+    "info.locationLabel":"ადგილმდებარეობა",
+    "info.phoneLabel":"დაჯავშნა",
+
+    "story.eyebrow":"ჩვენი ადგილი",
+
+    "story.title":
+      "აქ ქართული სუფრა <span class='gold'>სხვანაირად</span> იგრძნობა.",
+
+    "story.copy":
+      "Nectar არის ადგილი მათთვის, ვისაც უყვარს ნამდვილი ქართული გემო, კარგი საუბარი და ისეთი გარემო, სადაც დრო ცოტა ნელა გადის.",
+
+    "story.v1t":"ქართული გემო",
+    "story.v1":"ტრადიციული კერძები და ნაცნობი არომატები.",
+
+    "story.v2t":"თბილი გარემო",
+    "story.v2":"სუფრისთვის, ოჯახისთვის და მეგობრებისთვის.",
+
+    "story.v3t":"ყოველდღე ღია",
+    "story.v3":"10:00-დან 23:00-მდე.",
+
+    "story.v4t":"წყალტუბოში",
+    "story.v4":"მარტივად მოსაძებნი ლოკაცია Google Maps-ზე.",
+
+    "menu.eyebrow":"ჩვენი მენიუ",
+
+    "menu.title":
+      "აირჩიე შენი <span class='gold'>გემო.</span>",
+
+    "menu.copy":
+      "კლასიკური ქართული კერძები, ცივი კერძები, ცომეული და სასმელები — ფასები მოცემულია ლარში.",
+
+    "menu.empty":
+      "ამ ძიებით კერძი ვერ მოიძებნა.",
+
+    "cats.hot":"ცხელი კერძები",
+    "cats.cold":"ცივი კერძები",
+    "cats.bakery":"ცომეული",
+    "cats.soft":"უალკოჰოლო",
+    "cats.alcohol":"ალკოჰოლური",
+
+    "gallery.eyebrow":"ატმოსფერო",
+
+    "gallery.title":
+      "გემო, რომელიც <span class='gold'>ჩანს.</span>",
+
+    "gallery.copy":
+      "ნახე ადგილი, კერძები და ის პატარა დეტალები, რომლებიც Nectar-ს საკუთარ ხასიათს აძლევს.",
+
+    "gallery.g1":"ტერასა • წყალტუბო",
+    "gallery.g2":"ქართული სამზარეულო",
+    "gallery.g3":"ახალი ინგრედიენტები",
+
+    "visit.eyebrow":"გვეწვიე",
+
+    "visit.title":
+      "შენი მაგიდა <span class='gold'>გელოდება.</span>",
+
+    "visit.copy":
+      "დაგვირეკე წინასწარ ან უბრალოდ გვეწვიე. კარი ყოველდღე 10:00-ზე იღება.",
+
+    "detail.address":"მისამართი",
+    "detail.hours":"სამუშაო საათები",
+    "detail.phone":"ტელეფონი",
+
+    "visit.call":"დარეკე ახლა",
+    "visit.map":"Google Maps →",
+
+    "map.click":
+      "დააჭირე რუკის გასახსნელად Google Maps-ში →",
+
+    "footer.desc":
+      "ქართული გემო და თბილი გარემო წყალტუბოში.",
+
+    "footer.contact":"კონტაქტი",
+    "footer.hours":"სამუშაო საათები",
+
+    "footer.hoursValue":
+      "ყოველდღე • 10:00 — 23:00",
+
+    "footer.rights":
+      "ყველა უფლება დაცულია."
+
+  },
+
+
+  en: {
+
+    "nav.home":"Home",
+    "nav.about":"About",
+    "nav.menu":"Menu",
+    "nav.gallery":"Gallery",
+    "nav.contact":"Contact",
+    "nav.call":"Call",
+
+    "hero.eyebrow":
+      "The taste of Tskaltubo",
+
+    "hero.copy":
+      "Classic Georgian cuisine, fresh flavors and a relaxed atmosphere — one table you will always want to return to.",
+
+    "hero.menu":"View menu",
+    "hero.map":"Get directions →",
+
+    "hero.cardTitle":
+      "The table is ready",
+
+    "hero.cardSub":
+      "Taste • Tradition • Hospitality",
+
+    "info.hoursLabel":"Every day",
+    "info.locationLabel":"Location",
+    "info.phoneLabel":"Reservations",
+
+    "story.eyebrow":"Our place",
+
+    "story.title":
+      "Where a Georgian feast <span class='gold'>feels different.</span>",
+
+    "story.copy":
+      "Nectar is a place for people who love authentic Georgian flavors, good conversation and an atmosphere where time seems to slow down.",
+
+    "story.v1t":"Georgian flavor",
+    "story.v1":
+      "Traditional dishes and familiar aromas.",
+
+    "story.v2t":"Warm atmosphere",
+    "story.v2":
+      "Made for family, friends and long tables.",
+
+    "story.v3t":"Open daily",
+    "story.v3":
+      "Every day from 10:00 to 23:00.",
+
+    "story.v4t":"In Tskaltubo",
+    "story.v4":
+      "Easy to find with Google Maps.",
+
+    "menu.eyebrow":"Our menu",
+
+    "menu.title":
+      "Choose your <span class='gold'>flavor.</span>",
+
+    "menu.copy":
+      "Classic Georgian dishes, cold plates, bakery favorites and drinks — prices are in GEL.",
+
+    "menu.empty":
+      "No dishes found for this search.",
+
+    "cats.hot":"Hot dishes",
+    "cats.cold":"Cold dishes",
+    "cats.bakery":"Bakery",
+    "cats.soft":"Non-alcoholic",
+    "cats.alcohol":"Alcoholic",
+
+    "gallery.eyebrow":"Atmosphere",
+
+    "gallery.title":
+      "A taste you can <span class='gold'>see.</span>",
+
+    "gallery.copy":
+      "Take a look at the place, the food and the little details that give Nectar its character.",
+
+    "gallery.g1":"Terrace • Tskaltubo",
+    "gallery.g2":"Georgian cuisine",
+    "gallery.g3":"Fresh ingredients",
+
+    "visit.eyebrow":"Visit us",
+
+    "visit.title":
+      "Your table is <span class='gold'>waiting.</span>",
+
+    "visit.copy":
+      "Call ahead or simply come by. Our doors open every day at 10:00.",
+
+    "detail.address":"Address",
+    "detail.hours":"Opening hours",
+    "detail.phone":"Phone",
+
+    "visit.call":"Call now",
+    "visit.map":"Google Maps →",
+
+    "map.click":
+      "Click to open the location in Google Maps →",
+
+    "footer.desc":
+      "Georgian flavor and a warm atmosphere in Tskaltubo.",
+
+    "footer.contact":"Contact",
+    "footer.hours":"Opening hours",
+
+    "footer.hoursValue":
+      "Every day • 10:00 — 23:00",
+
+    "footer.rights":
+      "All rights reserved."
+
+  },
+
+
+  ru: {
+
+    "nav.home":"Главная",
+    "nav.about":"О нас",
+    "nav.menu":"Меню",
+    "nav.gallery":"Галерея",
+    "nav.contact":"Контакты",
+    "nav.call":"Позвонить",
+
+    "hero.eyebrow":
+      "Вкус Цхалтубо",
+
+    "hero.copy":
+      "Классическая грузинская кухня, свежие вкусы и спокойная атмосфера — место, куда хочется возвращаться.",
+
+    "hero.menu":"Посмотреть меню",
+    "hero.map":"Как добраться →",
+
+    "hero.cardTitle":
+      "Стол готов",
+
+    "hero.cardSub":
+      "Вкус • Традиция • Гостеприимство",
+
+    "info.hoursLabel":"Каждый день",
+    "info.locationLabel":"Местоположение",
+    "info.phoneLabel":"Бронирование",
+
+    "story.eyebrow":"Наше место",
+
+    "story.title":
+      "Здесь грузинское застолье <span class='gold'>ощущается иначе.</span>",
+
+    "story.copy":
+      "Nectar — место для тех, кто любит настоящий грузинский вкус, хорошие разговоры и атмосферу, где время словно замедляется.",
+
+    "story.v1t":"Грузинский вкус",
+    "story.v1":
+      "Традиционные блюда и знакомые ароматы.",
+
+    "story.v2t":"Тёплая атмосфера",
+    "story.v2":
+      "Для семьи, друзей и больших застолий.",
+
+    "story.v3t":"Открыто каждый день",
+    "story.v3":
+      "Ежедневно с 10:00 до 23:00.",
+
+    "story.v4t":"В Цхалтубо",
+    "story.v4":
+      "Легко найти через Google Maps.",
+
+    "menu.eyebrow":"Наше меню",
+
+    "menu.title":
+      "Выберите свой <span class='gold'>вкус.</span>",
+
+    "menu.copy":
+      "Горячие блюда, холодные закуски, выпечка и напитки — цены указаны в лари.",
+
+    "menu.empty":
+      "По вашему запросу ничего не найдено.",
+
+    "cats.hot":"Горячие блюда",
+    "cats.cold":"Холодные блюда",
+    "cats.bakery":"Выпечка",
+    "cats.soft":"Безалкогольные",
+    "cats.alcohol":"Алкогольные",
+
+    "gallery.eyebrow":"Атмосфера",
+
+    "gallery.title":
+      "Вкус, который <span class='gold'>видно.</span>",
+
+    "gallery.copy":
+      "Посмотрите на место, блюда и детали, которые создают характер Nectar.",
+
+    "gallery.g1":"Терраса • Цхалтубо",
+    "gallery.g2":"Грузинская кухня",
+    "gallery.g3":"Свежие ингредиенты",
+
+    "visit.eyebrow":"Ждём вас",
+
+    "visit.title":
+      "Ваш столик <span class='gold'>ждёт.</span>",
+
+    "visit.copy":
+      "Позвоните заранее или просто приходите. Мы открываемся каждый день в 10:00.",
+
+    "detail.address":"Адрес",
+    "detail.hours":"Часы работы",
+    "detail.phone":"Телефон",
+
+    "visit.call":"Позвонить сейчас",
+    "visit.map":"Google Maps →",
+
+    "map.click":
+      "Нажмите, чтобы открыть локацию в Google Maps →",
+
+    "footer.desc":
+      "Грузинский вкус и тёплая атмосфера в Цхалтубо.",
+
+    "footer.contact":"Контакты",
+    "footer.hours":"Часы работы",
+
+    "footer.hoursValue":
+      "Каждый день • 10:00 — 23:00",
+
+    "footer.rights":
+      "Все права защищены."
+
+  }
+
+};
+
+
+
+/* =========================================================
+   MENU DATA
+========================================================= */
+
+const menu = {
+
+  hot: [
+
+    ["კარტოფილი მექსიკურად",
+     "Mexican-style potatoes",
+     "Картофель по-мексикански",
+     "7.00"],
+
+    ["ომლეტი",
+     "Omelette",
+     "Омлет",
+     "7.00"],
+
+    ["შემწვარი კვერცხი",
+     "Fried eggs",
+     "Яичница",
+     "5.00"],
+
+    ["კარტოფილი ოჯახურად",
+     "Family-style potatoes",
+     "Картофель по-домашнему",
+     "7.00"],
+
+    ["ხაშლამა",
+     "Khashlama",
+     "Хашлама",
+     "20.00"],
+
+    ["კუპატი",
+     "Kupati",
+     "Купати",
+     "20.00"],
+
+    ["წიწილა ტაბაკა",
+     "Chicken Tabaka",
+     "Цыплёнок табака",
+     "25.00"],
+
+    ["წიწილა ჩქმერული",
+     "Chkmeruli chicken",
+     "Цыплёнок чкмерули",
+     "30.00"],
+
+    ["წიწილა ბაჟე",
+     "Chicken with bazhe sauce",
+     "Цыплёнок с баже",
+     "35.00"],
+
+    ["ქათმის სუპი",
+     "Chicken soup",
+     "Куриный суп",
+     "10.00"],
+
+    ["თევზი წვერა",
+     "Barbel fish",
+     "Рыба усач",
+     "10.00"],
+
+    ["სოკო კეცზე",
+     "Mushrooms on ketsi",
+     "Грибы на кеци",
+     "10.00"],
+
+    ["სულგუნი კეცზე",
+     "Suluguni on ketsi",
+     "Сулугуни на кеци",
+     "15.00"],
+
+    ["სოკო სულგუნით",
+     "Mushrooms with suluguni",
+     "Грибы с сулугуни",
+     "12.00"],
+
+    ["ფრი",
+     "French fries",
+     "Картофель фри",
+     "7.00"],
+
+    ["ხბოს ჩაშუშული კეცზე",
+     "Veal stew on ketsi",
+     "Тушёная телятина на кеци",
+     "15.00"],
+
+    ["ღორის ჩაშუშული კეცზე",
+     "Pork stew on ketsi",
+     "Тушёная свинина на кеци",
+     "12.00"],
+
+    ["ქაბაბი",
+     "Kebab",
+     "Кебаб",
+     "12.00"],
+
+    ["ხბოს მწვადი (350გრ)",
+     "Veal mtsvadi (350g)",
+     "Шашлык из телятины (350 г)",
+     "20.00"],
+
+    ["ღორის მწვადი (350გრ)",
+     "Pork mtsvadi (350g)",
+     "Шашлык из свинины (350 г)",
+     "12.00"],
+
+    ["ხბოს ნეკნი აჯიკით",
+     "Veal ribs with adjika",
+     "Рёбрышки телятины с аджикой",
+     "18.00"],
+
+    ["ოჯახური (ხბო)",
+     "Ojakhuri with veal",
+     "Оджахури с телятиной",
+     "15.00"],
+
+    ["მადამ ბოვარი",
+     "Madame Bovary",
+     "Мадам Бовари",
+     "20.00"],
+
+    ["ოჯახური (ღორი)",
+     "Ojakhuri with pork",
+     "Оджахури со свининой",
+     "12.00"],
+
+    ["კუჭმაჭი",
+     "Kuchmachi",
+     "Кучмачи",
+     "12.00"]
+
+  ],
+
+
+
+  cold: [
+
+    ["ფხალის ასორტი",
+     "Pkhali assortment",
+     "Ассорти пхали",
+     "15.00"],
+
+    ["მჟავის ასორტი",
+     "Pickle assortment",
+     "Ассорти солений",
+     "12.00"],
+
+    ["ჯონჯოლი ნიგვზით",
+     "Jonjoli with walnuts",
+     "Джонджоли с грецким орехом",
+     "8.00"],
+
+    ["ბაჟე",
+     "Bazhe sauce",
+     "Баже",
+     "5.00"],
+
+    ["ტყემალი",
+     "Tkemali",
+     "Ткемали",
+     "2.00"],
+
+    ["საწებელი",
+     "Georgian sauce",
+     "Сацебели",
+     "2.00"],
+
+    ["ყველი იმერული",
+     "Imeruli cheese",
+     "Имеретинский сыр",
+     "7.00"],
+
+    ["სულგუნი",
+     "Suluguni",
+     "Сулугуни",
+     "15.00"],
+
+    ["ყველის ასორტი",
+     "Cheese assortment",
+     "Сырное ассорти",
+     "15.00"],
+
+    ["სულგუნი ნადუღით",
+     "Suluguni with nadughi",
+     "Сулугуни с надуги",
+     "6.00"],
+
+    ["კიტრი და პომიდვრის სალათა",
+     "Cucumber & tomato salad",
+     "Салат из огурцов и помидоров",
+     "5.00"],
+
+    ["კიტრი და პომიდვრის სალათა ნიგვზით",
+     "Cucumber & tomato salad with walnuts",
+     "Салат из огурцов и помидоров с орехами",
+     "8.00"],
+
+    ["ცეზარი ქათმის",
+     "Chicken Caesar salad",
+     "Цезарь с курицей",
+     "15.00"],
+
+    ["ქათმის სალათა",
+     "Chicken salad",
+     "Куриный салат",
+     "12.00"],
+
+    ["ბადრიჯანი ნიგვზით",
+     "Eggplant with walnuts",
+     "Баклажаны с грецким орехом",
+     "10.00"]
+
+  ],
+
+
+
+  bakery: [
+
+    ["ხაჭაპური იმერული",
+     "Imeruli khachapuri",
+     "Хачапури по-имеретински",
+     "12.00"],
+
+    ["ხაჭაპური საფირმო",
+     "Signature khachapuri",
+     "Фирменный хачапури",
+     "17.00"],
+
+    ["ხაჭაპური მეგრული",
+     "Megruli khachapuri",
+     "Хачапури по-мегрельски",
+     "15.00"],
+
+    ["აჭარული ხაჭაპური",
+     "Adjaruli khachapuri",
+     "Аджарский хачапури",
+     "10.00"],
+
+    ["ლობიანი",
+     "Lobiani",
+     "Лобиани",
+     "10.00"],
+
+    ["კუბდარი",
+     "Kubdari",
+     "Кубдари",
+     "10.00"],
+
+    ["პიცა",
+     "Pizza",
+     "Пицца",
+     "15.00"],
+
+    ["პიცა სულგუნით",
+     "Pizza with suluguni",
+     "Пицца с сулугуни",
+     "20.00"],
+
+    ["მჭადი",
+     "Mchadi",
+     "Мчади",
+     "1.50"],
+
+    ["ხინკალი",
+     "Khinkali",
+     "Хинкали",
+     "1.50"]
+
+  ],
+
+
+
+  soft: [
+
+    ["თურქული ყავა",
+     "Turkish coffee",
+     "Кофе по-турецки",
+     "2.00"],
+
+    ["ხსნადი ყავა",
+     "Instant coffee",
+     "Растворимый кофе",
+     "2.00"],
+
+    ["ჩაი (თითო)",
+     "Tea (per serving)",
+     "Чай (за порцию)",
+     "2.00"],
+
+    ["ჩაი (ჩაიდანით)",
+     "Tea (pot)",
+     "Чай (чайник)",
+     "6.00"],
+
+    ["ლიმონათი",
+     "Lemonade",
+     "Лимонад",
+     "2.00"],
+
+    ["ბორჯომი",
+     "Borjomi",
+     "Боржоми",
+     "2.50"],
+
+    ["წყალი (ბაკურიანი)",
+     "Bakuriani water",
+     "Вода «Бакуриани»",
+     "1.00"],
+
+    ["კომპოტი",
+     "Compote",
+     "Компот",
+     "10.00"],
+
+    ["ნატურალური წვენი",
+     "Natural juice",
+     "Натуральный сок",
+     "9.00"],
+
+    ['ლიმონათი "ბორჯომი" (მსხალით)',
+     "Borjomi lemonade (pear)",
+     "Лимонад «Боржоми» (груша)",
+     "4.00"],
+
+    ['ლიმონათი "ბორჯომი" (ფორთოხლით)',
+     "Borjomi lemonade (orange)",
+     "Лимонад «Боржоми» (апельсин)",
+     "4.00"],
+
+    ['ლიმონათი "ბორჯომი" (ესტრაგონით)',
+     "Borjomi lemonade (tarragon)",
+     "Лимонад «Боржоми» (тархун)",
+     "4.00"],
+
+    ['ლიმონათი "ბორჯომი" (ლიმონით)',
+     "Borjomi lemonade (lemon)",
+     "Лимонад «Боржоми» (лимон)",
+     "4.00"]
+
+  ],
+
+
+
+  alcohol: [
+
+    ["ღვინო (1ლ)",
+     "Wine (1L)",
+     "Вино (1 л)",
+     "15.00 - 25.00"],
+
+    ["კონიაკი (50მლ)",
+     "Cognac (50ml)",
+     "Коньяк (50 мл)",
+     "3.50 - 18.00"],
+
+    ["არაყი (50მლ)",
+     "Vodka (50ml)",
+     "Водка (50 мл)",
+     "2.50 - 4.00"],
+
+    ["ვისკი (50მლ)",
+     "Whisky (50ml)",
+     "Виски (50 мл)",
+     "6.00 - 14.00"],
+
+    ["მარტინი (50მლ)",
+     "Martini (50ml)",
+     "Мартини (50 мл)",
+     "10.00"],
+
+    ["ლუდი (ჩამოსასხმელი)",
+     "Draft beer",
+     "Разливное пиво",
+     "2.50"],
+
+    ["ლუდი (ბოთლით)",
+     "Bottled beer",
+     "Пиво в бутылке",
+     "5.00 - 6.00"],
+
+    ["ჩაჩა (50მლ)",
+     "Chacha (50ml)",
+     "Чача (50 мл)",
+     "3.50"]
+
+  ]
+
+};
+
+
+
+/* =========================================================
+   LANGUAGE SYSTEM
+========================================================= */
+
+let currentLang = "ka";
+
+let currentCategory = "hot";
+
+
+function getMenuName(item) {
+
+  if (currentLang === "ka") {
+    return item[0];
+  }
+
+  if (currentLang === "en") {
+    return item[1];
+  }
+
+  return item[2];
+}
+
+
+
+function applyLanguage(lang) {
+
+  currentLang = lang;
+
+  document.documentElement.lang = lang;
+
+  document.body.className =
+    "lang-" + lang;
+
+
+  document
+    .querySelectorAll("[data-i18n]")
+    .forEach(element => {
+
+      const key =
+        element.dataset.i18n;
+
+      if (
+        translations[lang][key]
+        !== undefined
+      ) {
+
+        element.innerHTML =
+          translations[lang][key];
+
+      }
+
+    });
+
+
+  document
+    .querySelectorAll("[data-lang]")
+    .forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.lang === lang
+      );
+
+    });
+
+
+  const search =
+    document.getElementById(
+      "menuSearch"
+    );
+
+
+  search.placeholder =
+    lang === "ka"
+      ? "კერძის ძიება..."
+      : lang === "en"
+        ? "Search dishes..."
+        : "Поиск блюд...";
+
+
+  renderMenu();
+
+
+  localStorage.setItem(
+    "nectar-lang",
+    lang
+  );
+
+}
+
+
+
+document
+  .querySelectorAll("[data-lang]")
+  .forEach(button => {
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        applyLanguage(
+          button.dataset.lang
+        );
+
+      }
+    );
+
+  });
+
+
+
+/* =========================================================
+   MENU RENDER
+========================================================= */
+
+function renderMenu() {
+
+  const grid =
+    document.getElementById(
+      "menuGrid"
+    );
+
+
+  const empty =
+    document.getElementById(
+      "menuEmpty"
+    );
+
+
+  const query =
+    document
+      .getElementById("menuSearch")
+      .value
+      .trim()
+      .toLowerCase();
+
+
+  const items =
+    menu[currentCategory]
+      .filter(item => {
+
+        const text =
+          item.join(" ")
+          .toLowerCase();
+
+        return !query ||
+               text.includes(query);
+
+      });
+
+
+  grid.innerHTML =
+    items.map(item => `
+
+      <div class="menu-item">
+
+        <div class="menu-name">
+
+          ${getMenuName(item)}
+
+        </div>
+
+        <div class="price">
+
+          ${item[3]} ₾
+
+        </div>
+
+      </div>
+
+    `).join("");
+
+
+  empty.style.display =
+    items.length
+      ? "none"
+      : "block";
+
+}
+
+
+
+document
+  .querySelectorAll(".tab")
+  .forEach(tab => {
+
+    tab.addEventListener(
+      "click",
+      () => {
+
+        document
+          .querySelectorAll(".tab")
+          .forEach(t =>
+            t.classList.remove("active")
+          );
+
+
+        tab.classList.add("active");
+
+
+        currentCategory =
+          tab.dataset.cat;
+
+
+        document
+          .getElementById("menuSearch")
+          .value = "";
+
+
+        renderMenu();
+
+      }
+    );
+
+  });
+
+
+
+document
+  .getElementById("menuSearch")
+  .addEventListener(
+    "input",
+    renderMenu
+  );
+
+
+
+/* =========================================================
+   HEADER SCROLL
+========================================================= */
+
+const header =
+  document.getElementById(
+    "header"
+  );
+
+
+window.addEventListener(
+  "scroll",
+  () => {
+
+    header.classList.toggle(
+      "scrolled",
+      window.scrollY > 20
+    );
+
+  }
+);
+
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const nav =
+  document.getElementById(
+    "nav"
+  );
+
+
+document
+  .getElementById("menuToggle")
+  .addEventListener(
+    "click",
+    () => {
+
+      nav.classList.toggle(
+        "open"
+      );
+
+    }
+  );
+
+
+
+document
+  .querySelectorAll(".nav-links a")
+  .forEach(link => {
+
+    link.addEventListener(
+      "click",
+      () => {
+
+        nav.classList.remove(
+          "open"
+        );
+
+      }
+    );
+
+  });
+
+
+
+/* =========================================================
+   HERO SLIDESHOW
+========================================================= */
+
+const heroImages =
+  [
+    ...document.querySelectorAll(
+      ".hero-bg img"
+    )
+  ];
+
+
+const dots =
+  [
+    ...document.querySelectorAll(
+      ".hero-dot"
+    )
+  ];
+
+
+let slide = 0;
+
+
+function setSlide(index) {
+
+  slide = index;
+
+
+  heroImages.forEach(
+    (image, number) => {
+
+      image.classList.toggle(
+        "active",
+        number === index
+      );
+
+    }
+  );
+
+
+  dots.forEach(
+    (dot, number) => {
+
+      dot.classList.toggle(
+        "active",
+        number === index
+      );
+
+    }
+  );
+
+}
+
+
+
+dots.forEach(dot => {
+
+  dot.addEventListener(
+    "click",
+    () => {
+
+      setSlide(
+        Number(
+          dot.dataset.slide
+        )
+      );
+
+    }
+  );
+
+});
+
+
+setInterval(
+  () => {
+
+    setSlide(
+      (slide + 1)
+      % heroImages.length
+    );
+
+  },
+  5000
+);
+
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const observer =
+  new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (
+          entry.isIntersecting
+        ) {
+
+          entry.target
+            .classList
+            .add("show");
+
+        }
+
+      });
+
+    },
+    {
+      threshold: .12
+    }
+  );
+
+
+document
+  .querySelectorAll(".reveal")
+  .forEach(element => {
+
+    observer.observe(element);
+
+  });
+
+
+
+/* =========================================================
+   YEAR
+========================================================= */
+
+document
+  .getElementById("year")
+  .textContent =
+    new Date().getFullYear();
+
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+applyLanguage(
+  localStorage.getItem(
+    "nectar-lang"
+  ) || "ka"
+);
+
+</script>
+
+</body>
+</html>
